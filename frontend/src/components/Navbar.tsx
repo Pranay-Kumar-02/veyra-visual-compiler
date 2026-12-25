@@ -77,6 +77,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             Focus
           </button>
+          <button
+            className={`mode-btn ${mode === 'developer' ? 'active' : ''}`}
+            onClick={() => onChangeMode('developer')}
+            title="About the developer of Veyra"
+          >
+            Developer
+          </button>
         </div>
       </div>
 

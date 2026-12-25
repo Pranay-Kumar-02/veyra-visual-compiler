@@ -242,5 +242,5 @@ export interface CompilationResult {
 
 export type ViewTab = 'ast' | 'ir' | 'cfg' | 'optimizer' | 'target' | 'debugger' | 'symbols' | 'tokens' | 'diagnostics' | 'output';
 
-export type WorkspaceMode = '3d-spatial' | 'split-workbench' | 'focus-editor';
+export type WorkspaceMode = '3d-spatial' | 'split-workbench' | 'focus-editor' | 'developer';
 

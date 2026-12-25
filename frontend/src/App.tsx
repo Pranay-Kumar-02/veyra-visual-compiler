@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import { PRESET_PROGRAMS } from './constants';
 import {
   CompilationResult,
@@ -32,10 +32,14 @@ import { DiagnosticsPane } from './components/DiagnosticsPane';
 import { OutputTerminal } from './components/OutputTerminal';
 import { TelemetryBar } from './components/TelemetryBar';
 
+const DeveloperPage = lazy(() => import('./developer/DeveloperPage'));
+
 export const App: React.FC = () => {
   const [selectedPreset, setSelectedPreset] = useState<string>('phase3_demo');
   const [code, setCode] = useState<string>(PRESET_PROGRAMS['phase3_demo']?.code || PRESET_PROGRAMS['phase2_demo'].code);
-  const [mode, setMode] = useState<WorkspaceMode>('split-workbench'); // Default to Workbench
+  const [mode, setMode] = useState<WorkspaceMode>(
+    () => (window.location.hash === '#developer' ? 'developer' : 'split-workbench') // Default to Workbench
+  );
   const [activeTab, setActiveTab] = useState<ViewTab>('ast');
   const [isCompiling, setIsCompiling] = useState<boolean>(false);
   const [result, setResult] = useState<CompilationResult | null>(null);
@@ -199,7 +203,13 @@ export const App: React.FC = () => {
 
       {/* Main Workspace Body */}
       <div className="app-body">
-        {mode === '3d-spatial' ? (
+        {mode === 'developer' ? (
+          <div className="developer-pane">
+            <Suspense fallback={<p role="status">Opening the page</p>}>
+              <DeveloperPage />
+            </Suspense>
+          </div>
+        ) : mode === '3d-spatial' ? (
           /* Dedicated 3D Spatial Pipeline Studio Mode */
           <ThreePipelineVisualizer
             result={result}
@@ -412,7 +422,7 @@ export const App: React.FC = () => {
       </div>
 
       {/* Bottom Telemetry Status Bar */}
-      <TelemetryBar result={result} isCompiling={isCompiling} />
+      <TelemetryBar result={result} isCompiling={isCompiling} onOpenDeveloper={() => setMode('developer')} />
     </div>
   );
 };

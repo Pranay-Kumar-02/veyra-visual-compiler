@@ -1,0 +1,63 @@
+/* The page about the developer. Its colours are the app's own. */
+.dev {
+  --dev-text: var(--text-main);
+  --dev-soft: var(--text-dim);
+  --dev-line: var(--border-subtle);
+  --dev-field: var(--text-muted);
+  --dev-panel: var(--bg-input);
+  --dev-accent: var(--accent);
+  container-type: inline-size;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  color: var(--dev-text);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.dev h1, .dev h2, .dev p, .dev ul, .dev dl, .dev dd { margin: 0; padding: 0; }
+.dev ul { list-style: none; }
+.dev h1 { max-width: 12ch; color: var(--dev-text); font-size: clamp(2rem, 5.2cqi, 3.5rem); font-weight: 650; line-height: 1.06; letter-spacing: -0.025em; }
+.dev h2 { color: var(--dev-text); font-size: 1.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; }
+.dev a { color: inherit; }
+.dev a:focus-visible, .dev button:focus-visible, .dev input:focus-visible, .dev textarea:focus-visible { outline: 2px solid var(--dev-accent); outline-offset: 2px; }
+
+.dev-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2rem; min-height: min(36rem, 78vh); }
+.dev-photo { width: 10rem; height: 10rem; margin-bottom: 1.5rem; border-radius: 10px; overflow: hidden; }
+/* Cropped to the face and the helmet */
+.dev-photo img { display: block; width: 185%; max-width: none; height: auto; margin-left: -27%; }
+.dev-words p { max-width: 46ch; margin-top: 1rem; color: var(--dev-soft); font-size: 1.0625rem; }
+.dev-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.dev :is(.dev-actions, form) :is(button, a) { display: inline-flex; align-items: center; justify-content: center; width: auto; min-height: 2.75rem; padding: 0 1.125rem; font-size: 0.9375rem; text-decoration: none; }
+.dev-object { align-self: stretch; min-height: 24rem; position: relative; }
+.dev-object canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.dev-object canvas.is-ready { opacity: 1; }
+
+.dev-part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1rem 3rem; padding: 3.5rem 0; border-top: 1px solid var(--dev-line); }
+.dev-rows > :first-child, .dev-rows > :first-child a { padding-top: 0; border-top: 0; }
+.dev-rows > div, .dev-projects a { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0.125rem 1.5rem; padding: 0.875rem 0; border-top: 1px solid var(--dev-line); }
+.dev-rows dt, .dev-projects strong { color: var(--dev-text); font-weight: 600; }
+.dev-rows dd, .dev-projects span { color: var(--dev-soft); }
+.dev-projects a { text-decoration: none; }
+.dev-projects a:hover strong { color: var(--dev-accent); }
+.dev-rows dd a, .dev-links a, .dev-credit a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+.dev-contact { grid-template-columns: repeat(2, minmax(0, 1fr)); scroll-margin-top: 4rem; }
+.dev-contact p { max-width: 44ch; margin-top: 0.75rem; color: var(--dev-soft); }
+.dev-links { margin-top: 1.25rem !important; }
+.dev-links li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); align-items: center; }
+.dev-links span { color: var(--dev-soft); }
+.dev-links a { padding: 0.5rem 0; overflow-wrap: anywhere; }
+.dev-links a:hover, .dev-rows dd a:hover { color: var(--dev-accent); }
+.dev form { display: grid; justify-items: start; gap: 0.375rem; }
+.dev label { color: var(--dev-text); font-weight: 500; }
+.dev :is(input, textarea) { width: 100%; margin-bottom: 0.625rem; padding: 0.625rem 0.75rem; border: 1px solid var(--dev-field); border-radius: 6px; background: var(--dev-panel); color: var(--dev-text); font: inherit; font-size: 1rem; resize: vertical; }
+.dev-credit { padding: 1.25rem 0 0.5rem !important; border-top: 1px solid var(--dev-line); color: var(--dev-soft); font-size: 0.8125rem; }
+
+@container (max-width: 44rem) {
+  .dev-top { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-bottom: 1.5rem; }
+  .dev-object { height: min(85cqi, 26rem); min-height: 0; }
+  .dev-part { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 2.5rem 0; }
+}
+@container (max-width: 30rem) {
+  .dev-rows > div, .dev-projects a { grid-template-columns: minmax(0, 1fr); }
+}

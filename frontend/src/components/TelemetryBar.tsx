@@ -4,9 +4,10 @@ import { CompilationResult } from '../types';
 interface TelemetryBarProps {
   result: CompilationResult | null;
   isCompiling: boolean;
+  onOpenDeveloper: () => void;
 }
 
-export const TelemetryBar: React.FC<TelemetryBarProps> = ({ result, isCompiling }) => {
+export const TelemetryBar: React.FC<TelemetryBarProps> = ({ result, isCompiling, onOpenDeveloper }) => {
   const metrics = result?.metrics;
 
   return (
@@ -55,6 +56,10 @@ export const TelemetryBar: React.FC<TelemetryBarProps> = ({ result, isCompiling 
             <span className="val">{metrics?.diagnostic_pipeline_duration_ms ?? 1}ms</span>
           </div>
         )}
+
+        <div className="tel-item">
+          <button type="button" className="tel-link" onClick={onOpenDeveloper}>Made by Pranay Kumar Vonamala</button>
+        </div>
 
         <div className="tel-item">
           <span style={{ color: 'var(--text-faint)' }}>VCL 2.0 (IR+3AC)</span>

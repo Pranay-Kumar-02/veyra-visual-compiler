@@ -1381,3 +1381,40 @@ select.custom-select:focus {
   color: var(--color-warning);
 }
 
+/* The link to the developer in the status bar */
+.tel-link {
+  border: 0;
+  background: none;
+  color: var(--text-dim);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.tel-link:hover {
+  color: var(--text-main);
+}
+
+/* The developer page scrolls inside the workspace */
+.developer-pane {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 24px 32px;
+}
+
+/* On a phone the two bars scroll sideways, so every control can be reached */
+@media (max-width: 900px) {
+  .app-header,
+  .telemetry-footer {
+    gap: 16px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .app-header > *,
+  .telemetry-footer > *,
+  .tel-item {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
